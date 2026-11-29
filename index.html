@@ -105,23 +105,35 @@ h3{font-size:20px;line-height:1.25}
 .menu a:hover{opacity:1}
 
 /* Hero */
-.hero{padding:8px 0 0}
-.hero-card{position:relative;overflow:hidden;border-radius:var(--raio);min-height:560px;
-  background:linear-gradient(180deg,#ECEAF9 0%,#D9D4F4 38%,#BDB3EC 70%,#8F82D6 100%);
-  display:flex;flex-direction:column;align-items:center;text-align:center;padding:56px 20px 200px}
-.brilho{width:26px;height:26px;color:var(--escuro);margin-bottom:18px}
-.hero-card h1 span{display:block;font-size:.5em;color:var(--escuro2);margin-top:12px;letter-spacing:-.01em}
-.hero-card .lead{max-width:520px;margin:18px auto 0;color:#3E3A58;font-size:16px}
-.hero-card .acoes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px;position:relative;z-index:3}
-.campo{position:absolute;left:0;right:0;bottom:0;width:100%;height:170px;object-fit:cover;object-position:bottom;z-index:1}
-.disco{position:absolute;z-index:2;border-radius:50%;
-  box-shadow:inset 0 0 0 6px rgba(255,255,255,.55),inset -10px -14px 24px rgba(38,33,63,.25),0 24px 40px -18px rgba(38,33,63,.6)}
-.disco-foto{width:150px;height:150px;left:6%;bottom:22%;overflow:hidden;transform:rotate(-8deg)}
-.disco-foto img{width:100%;height:100%;object-fit:cover}
-.disco-mono{width:170px;height:170px;right:5%;bottom:24%;transform:rotate(10deg);
-  background:radial-gradient(circle at 30% 25%,#FFFFFF 0%,#E3DEFA 30%,#B2A7EA 70%,#8C7FD5 100%);
-  display:grid;place-items:center;font-family:var(--titulo);font-weight:600;font-size:40px;color:var(--escuro);letter-spacing:-.04em}
-.disco-foto,.disco-mono{display:none}
+.hero{padding:16px 0 8px}
+.hero-card{position:relative;border-radius:var(--raio);background:linear-gradient(120deg,#EEEDF4 0%,#E7E4F3 55%,#DCD7F0 100%);
+  display:grid;min-height:520px}
+.hero-texto{position:relative;z-index:3;padding:44px 26px 0;align-self:center}
+.hero-texto .selo{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--escuro2);background:rgba(255,255,255,.7);padding:6px 14px 6px 10px;border-radius:999px;margin-bottom:22px}
+.hero-texto .selo i{width:8px;height:8px;border-radius:50%;background:#22A06B;box-shadow:0 0 0 4px rgba(34,160,107,.15)}
+.hero-texto h1{font-size:44px;line-height:1.04;letter-spacing:-.035em;font-weight:600}
+.hero-texto h1 span{display:block;color:#9A95B4;font-weight:500}
+.hero-texto .lead{margin-top:20px;max-width:440px;color:#4A4664;font-size:16.5px}
+.hero-texto .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn-contorno{background:transparent;color:var(--escuro);box-shadow:inset 0 0 0 1px #C9C4DD}
+.btn-contorno:hover{background:rgba(255,255,255,.7)}
+.fatos{display:flex;flex-wrap:wrap;gap:22px 36px;list-style:none;margin-top:36px}
+.fatos strong{display:block;font-family:var(--titulo);font-weight:500;font-size:24px;color:var(--escuro);letter-spacing:-.02em;line-height:1.1}
+.fatos span{font-size:13px;color:var(--suave)}
+.hero-foto{position:relative;z-index:2;height:420px;margin-top:24px;overflow:hidden;border-radius:0 0 var(--raio) var(--raio)}
+.hero-foto img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:100%;width:auto;max-width:none;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 86%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 12%,#000 86%,transparent 100%);
+}
+.status{position:absolute;z-index:4;left:16px;right:16px;bottom:16px;border-radius:18px;padding:16px 18px;color:#fff;
+  background:rgba(38,33,63,.62);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);
+  border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;gap:16px;justify-content:space-between}
+.status small{display:block;font-size:12px;color:#C9C5DC}
+.status b{display:block;font-family:var(--titulo);font-weight:500;font-size:17px;margin:2px 0 4px}
+.status p{font-size:13px;color:#DDD9EE;line-height:1.45}
+.status a{flex:none;width:46px;height:46px;border-radius:12px;background:#fff;color:var(--escuro);display:grid;place-items:center;transition:transform .2s}
+.status a:hover{transform:translateY(-2px)}
+.status a svg{width:18px;height:18px}
+@media (max-width:639px){.status p{display:none}.hero-foto{height:440px}}
 
 /* Quem sou */
 .intro{padding:72px 0 28px}
@@ -231,20 +243,17 @@ footer a:hover{color:var(--escuro)}
   h1{font-size:56px}
   .flor{display:block}
   .cartao.claro p{max-width:62%}
-  .campo{height:42%}
-  .hero-card{padding-bottom:0;min-height:640px}
+  .hero-texto{padding:56px 48px 0}
+  .hero-texto h1{font-size:60px}
+  .hero-foto{height:520px}
+  .status{left:auto;right:24px;bottom:24px;width:360px}
   .grade.duas{grid-template-columns:repeat(2,1fr)}
   .grade.tres{grid-template-columns:repeat(2,1fr)}
 }
 @media (min-width:900px){
   .menu{display:flex}
-  .disco-mono{display:grid}
-  .disco-foto{display:block}
   h1{font-size:64px}
   h2{font-size:40px}
-  .hero-card{min-height:680px;padding-top:64px}
-  .disco-foto{width:190px;height:190px;left:9%;bottom:15%}
-  .disco-mono{width:210px;height:210px;right:7%;bottom:17%}
   .intro .wrap{grid-template-columns:1.2fr 1fr;align-items:start}
   .intro p.grande{justify-self:end;font-size:21px}
   .trio{grid-template-columns:1.25fr 1fr 1fr}
@@ -257,6 +266,20 @@ footer a:hover{color:var(--escuro)}
   .objetivos-card{grid-template-columns:1fr 1.4fr;padding:44px;align-items:center}
   .contato-card{grid-template-columns:1fr 1fr;padding:48px;gap:44px}
   .contato-card h2{font-size:44px}
+}
+@media (min-width:1100px){
+  .hero{padding-top:110px}
+  .hero-card{grid-template-columns:1.15fr 1fr;min-height:560px}
+  .hero-texto{padding:52px 0 52px 60px}
+  .hero-texto h1{font-size:46px}
+  .hero-texto h1 span{white-space:nowrap}
+  .fatos{flex-wrap:nowrap;gap:30px}
+  .fatos strong{font-size:20px;white-space:nowrap}
+  .fatos span{white-space:nowrap}
+  .hero-foto{position:absolute;right:0;bottom:0;width:63%;height:calc(100% + 110px);margin:0;overflow:visible;border-radius:0;
+    clip-path:inset(-200px 0 0 0 round 0 0 var(--raio) 0)}
+  .hero-foto img{left:auto;right:-3%;transform:none;height:100%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 100%);mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 100%)}
+  .status{left:auto;right:6%;bottom:36px;width:330px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -288,16 +311,31 @@ footer a:hover{color:var(--escuro)}
 <section class="hero" id="inicio" aria-labelledby="titulo-principal">
   <div class="wrap">
     <div class="hero-card">
-      <svg class="brilho" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5c.6 5.4 3.1 8 10.5 10.5C15.1 14.5 12.6 17.1 12 22.5 11.4 17.1 8.9 14.5 1.5 12 8.9 9.5 11.4 6.9 12 1.5z"/></svg>
-      <h1 id="titulo-principal">Nicolly Costa <span>Recursos Humanos &amp; Recrutamento e Seleção</span></h1>
-      <p class="lead">Encontro, avalio e aproximo os profissionais certos das empresas certas, com busca ativa, triagem criteriosa e um processo transparente para o gestor e respeitoso com o candidato.</p>
-      <div class="acoes">
-        <a class="btn btn-escuro" href="#contato">Entrar em contato</a>
-        <a class="btn btn-claro" href="curriculo-nicolly-costa.pdf" download>Baixar currículo (PDF)</a>
+      <div class="hero-texto">
+        <span class="selo"><i aria-hidden="true"></i>Disponível para projetos e oportunidades em R&amp;S</span>
+        <h1 id="titulo-principal">Nicolly Costa <span>Recrutamento e Seleção</span></h1>
+        <p class="lead">Profissional de Recursos Humanos que encontra, avalia e aproxima os profissionais certos das empresas certas, com busca ativa, triagem criteriosa e um processo transparente.</p>
+        <div class="acoes">
+          <a class="btn btn-escuro" href="#contato">Entrar em contato</a>
+          <a class="btn btn-contorno" href="curriculo-nicolly-costa.pdf" download>Baixar currículo (PDF)</a>
+        </div>
+        <ul class="fatos">
+          <li><strong>R&amp;S</strong><span>Hunting e triagem</span></li>
+          <li><strong>Salvador, BA</strong><span>Remoto e presencial</span></li>
+          <li><strong>Gestão de RH</strong><span>Faculdade GRAN</span></li>
+        </ul>
       </div>
-      <div class="disco disco-foto"><img src="https://github.com/ncollycosta.png" width="190" height="190" alt="Nicolly Costa - Especialista em Recursos Humanos e Recrutamento e Seleção" fetchpriority="high"></div>
-      <div class="disco disco-mono" aria-hidden="true">R&amp;S</div>
-      <img class="campo" src="campo.svg" alt="" width="1200" height="380">
+      <div class="hero-foto">
+        <img src="nicolly-costa.webp" width="909" height="913" alt="Nicolly Costa - Especialista em Recursos Humanos e Recrutamento e Seleção" fetchpriority="high">
+        <div class="status">
+          <div>
+            <small>Recrutadora autônoma</small>
+            <b>Disponível para projetos</b>
+            <p>Aberta a estágios, projetos freelance e posições em R&amp;S, inclusive remotas.</p>
+          </div>
+          <a href="#contato" aria-label="Ir para o contato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
